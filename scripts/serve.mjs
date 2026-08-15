@@ -1,0 +1,3 @@
+import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import path from 'node:path';
+const root=path.resolve(process.argv[2]||'.'),port=Number(process.env.PORT||4173);
+http.createServer(async(req,res)=>{try{let p=path.join(root,decodeURIComponent(req.url.split('?')[0]));if((await stat(p)).isDirectory())p=path.join(p,'index.html');const b=await readFile(p);const ext=path.extname(p);res.setHeader('content-type',ext==='.html'?'text/html':ext==='.js'?'text/javascript':ext==='.css'?'text/css':'application/octet-stream');res.end(b)}catch{res.statusCode=404;res.end('Not found')}}).listen(port,()=>console.log(`Cascade at http://localhost:${port}`));

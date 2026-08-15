@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Cascade — a Klondike solitaire card game that runs entirely in the browser.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs"
+  },
   "devDependencies": {
     "playwright": "1.61.0"
   }
